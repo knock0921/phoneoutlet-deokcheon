@@ -2924,6 +2924,26 @@
       color: #ffffff !important;
       box-shadow: 0 0 14px rgba(59, 130, 246, 0.55) !important;
     }
+  
+    /* Authentic carrier pill colors (.kids-carrier) in BOTH light and dark modes */
+    .kids-carrier.skt,
+    :root[data-theme="dark"] .kids-carrier.skt {
+      background: #e11d48 !important;
+      color: #ffffff !important;
+      border: 1px solid #f43f5e !important;
+    }
+    .kids-carrier.kt,
+    :root[data-theme="dark"] .kids-carrier.kt {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border: 1px solid #3b82f6 !important;
+    }
+    .kids-carrier.lgu,
+    :root[data-theme="dark"] .kids-carrier.lgu {
+      background: #9333ea !important;
+      color: #ffffff !important;
+      border: 1px solid #a855f7 !important;
+    }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -4236,7 +4256,7 @@
     /* ================= 4. Internet & TV ================= */
     const ITV_DATA = [
       {
-        carrier: 'SKT', label: 'SK 브로드밴드', dotCls: 'SKT',
+        carrier: 'SKT', label: 'SK', dotCls: 'SKT',
         internet: '기가인터넷+WiFi (Giga WiFi)', tv: 'B tv max (Smart3)', smartHome: null,
         supportText: '신세계 상품권 20만 원 + 현금 60만 원 (총 80만 원)', supportShort: '신세계 20만 + 현금 60만', supportAmt: '80만 원', supportTotal: 800000, selectedIdx: 0,
         bundles: [{ name: '요즘가족결합 기준', monthly: 52800, note: '' }],
