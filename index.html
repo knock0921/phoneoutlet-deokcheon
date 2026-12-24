@@ -2944,29 +2944,6 @@
       color: #ffffff !important;
       border: 1px solid #a855f7 !important;
     }
-  
-    /* Compact calendar reminder button inside comparison card */
-    .btn-cal-save {
-      width: 100%;
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1.5px solid #93c5fd;
-      transition: transform .12s ease, background .15s ease;
-    }
-    .btn-cal-save:hover { background: #dbeafe; }
-    .btn-cal-save:active { transform: scale(0.98); }
-    :root[data-theme="dark"] .btn-cal-save {
-      background: rgba(37, 99, 235, 0.16);
-      color: #93c5fd;
-      border-color: rgba(96, 165, 250, 0.45);
-    }
-    :root[data-theme="dark"] .btn-cal-save:hover { background: rgba(37, 99, 235, 0.28); }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -3564,25 +3541,6 @@
             </div>
           </div>
         </div>
-        <div class="visit-prep-card" style="margin-top:14px;">
-          <div class="visit-prep-head">
-            <h3>📲 개통 전 데이터 · 카톡 백업 3줄 체크</h3>
-            <span>미리 해 오시면 훨씬 빠르고 안전해요</span>
-          </div>
-          <div class="visit-prep-grid">
-            <div class="visit-prep-item">
-              <div class="visit-prep-ico">💬</div>
-              <div><strong>카카오톡 대화 백업</strong><p>더보기 → 설정 → 채팅 → 대화 백업 (임시 비밀번호 메모 필수)</p></div>
-            </div>
-            <div class="visit-prep-item">
-              <div class="visit-prep-ico">☁️</div>
-              <div><strong>사진 · 연락처 백업</strong><p>아이폰(iCloud) · 갤럭시(삼성 클라우드 / 스마트스위치)</p></div>
-            </div>
-            <div class="visit-prep-item">
-              <div class="visit-prep-ico">🔐</div>
-              <div><strong>은행 · 인증서 앱 확인</strong><p>공동인증서 · 토스 · 카카오페이 비밀번호 미리 체크해 주세요</p></div>
-            </div>
-          </div>
         </div>
 
 
@@ -4226,7 +4184,6 @@
                 <button type="button" class="btn btn-outline" style="padding:10px 8px;font-size:12.5px;white-space:nowrap;" onclick="copyCmpCard('${c}')">견적 복사</button>
                 <button type="button" class="btn btn-kakao" style="padding:10px 8px;font-size:12.5px;white-space:nowrap;" onclick="copyAndKakaoCmp('${c}')">💬 복사+카톡 문의</button>
               </div>
-              <button type="button" class="btn-cal-save" onclick="downloadReminderIcs('${c}')">📅 부가 해지 · 요금제 하향 캘린더 저장</button>
             </div>
           </div>
         `;
@@ -4814,87 +4771,6 @@
       modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
     })();
-  
-    /* Generate RFC-5545 .ics calendar reminders for addon M+N cancellation & 186-day plan downgrade */
-    window.downloadReminderIcs = function(carrier) {
-      function pad(n) { return String(n).padStart(2, '0'); }
-      function fmtDate(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
-      function nextDay(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); return fmtDate(x); }
-      function esc(s) { return String(s).replace(/[\\,;]/g, '\\$&').replace(/\n/g, '\\n'); }
-
-      var seoulStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-      var parts = seoulStr.split('-');
-      var base = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      var cLabel = (typeof CARRIER_LABEL !== 'undefined' && CARRIER_LABEL[carrier]) ? CARRIER_LABEL[carrier] : carrier;
-      var stamp = fmtDate(base) + 'T000000Z';
-      var events = [];
-
-      var addons = (typeof CARRIER_ADDONS !== 'undefined' && CARRIER_ADDONS[carrier]) ? CARRIER_ADDONS[carrier] : [];
-      var cardState = (typeof cmp !== 'undefined' && cmp.cards && cmp.cards[carrier]) ? cmp.cards[carrier] : null;
-      addons.forEach(function(ad) {
-        if (cardState && cardState.addons && cardState.addons[ad.id] === false) return;
-        var m = String(ad.periodLabel || '').match(/M\+(\d+)/);
-        if (!m) return;
-        var plusMonths = Number(m[1]);
-        var cancelDate = new Date(base.getFullYear(), base.getMonth() + plusMonths + 1, 1);
-        var uid = 'dc-' + carrier + '-' + ad.id + '-' + fmtDate(cancelDate) + '@ziphone';
-        events.push([
-          'BEGIN:VEVENT',
-          'UID:' + uid,
-          'DTSTAMP:' + stamp,
-          'DTSTART;VALUE=DATE:' + fmtDate(cancelDate),
-          'DTEND;VALUE=DATE:' + nextDay(cancelDate),
-          'SUMMARY:' + esc('[휴대폰아울렛 덕천점] ' + cLabel + ' ' + ad.name + ' 해지 가능일'),
-          'DESCRIPTION:' + esc(ad.periodLabel + ' 유지 기간 종료! 오늘부터 해지하시면 위약금·추가금 걱정 없어요. 문의: 010-5813-1380'),
-          'BEGIN:VALARM',
-          'ACTION:DISPLAY',
-          'TRIGGER:PT9H',
-          'DESCRIPTION:' + esc(cLabel + ' ' + ad.name + ' 해지 확인일'),
-          'END:VALARM',
-          'END:VEVENT'
-        ].join('\r\n'));
-      });
-
-      var downDate = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 186);
-      var minPlan = (typeof MIN_DOWNGRADE_PLAN !== 'undefined' && MIN_DOWNGRADE_PLAN[carrier]) ? MIN_DOWNGRADE_PLAN[carrier].toLocaleString() + '원' : '최저 요금제';
-      events.push([
-        'BEGIN:VEVENT',
-        'UID:dc-' + carrier + '-downgrade-' + fmtDate(downDate) + '@ziphone',
-        'DTSTAMP:' + stamp,
-        'DTSTART;VALUE=DATE:' + fmtDate(downDate),
-        'DTEND;VALUE=DATE:' + nextDay(downDate),
-        'SUMMARY:' + esc('[휴대폰아울렛 덕천점] ' + cLabel + ' 요금제 하향 가능일 (' + minPlan + '까지)'),
-        'DESCRIPTION:' + esc('오늘(개통 +186일)부터 ' + minPlan + '까지 위약금 없이 하향 가능해요! 미만 하향 시 위약금 주의. 문의: 010-5813-1380'),
-        'BEGIN:VALARM',
-        'ACTION:DISPLAY',
-        'TRIGGER:PT9H',
-        'DESCRIPTION:' + esc(cLabel + ' 요금제 하향 가능일 (' + minPlan + '까지)'),
-        'END:VALARM',
-        'END:VEVENT'
-      ].join('\r\n'));
-
-      var ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//PhoneOutlet Deokcheon//Reminder//KO',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
-        events.join('\r\n'),
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = '덕천점_' + cLabel.replace(/[^a-zA-Z0-9가-힣]/g, '') + '_해지하향일정.ics';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 1000);
-      if (typeof showToast === 'function') {
-        showToast('📅 해지·하향 일정 저장 완료! 파일을 열어 캘린더에 추가하세요.');
-      }
-    };
 
   </script>
 </body>
