@@ -2771,7 +2771,7 @@
   
     /* 매장 주소 탭 중복 CTA 제거 후 1단 풀와이드 */
     .store-cta-box { display: none !important; }
-    .store-grid { grid-template-columns: 1fr !important; }
+    
   
   
     /* 히어로 중복 버튼 제거 */
@@ -3178,6 +3178,142 @@
       min-width: 68px !important;
     }
     /* === END MILITARY-GRADE PRECISION ALIGNMENT === */
+  
+    /* === STORE INFO 2-COL WITH MAP & PARKING CARD === */
+    @media (min-width: 900px) {
+      #store-info .store-grid {
+        display: grid !important;
+        grid-template-columns: 1.2fr 1fr !important;
+        gap: 16px !important;
+        align-items: stretch !important;
+      }
+      #store-info .store-grid > .card {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+        margin: 0 !important;
+      }
+    }
+    .store-map-card {
+      padding: 18px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+    .smc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .smc-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .smc-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      white-space: nowrap;
+    }
+    :root[data-theme="dark"] .smc-badge {
+      background: #0c1a38 !important;
+      color: #93c5fd !important;
+      border-color: rgba(96, 165, 250, 0.45) !important;
+    }
+    .smc-map-wrap {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #bfdbfe;
+      background: #e2e8f0;
+    }
+    :root[data-theme="dark"] .smc-map-wrap {
+      border-color: rgba(96, 165, 250, 0.35);
+      background: #0f172a;
+    }
+    .smc-map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      border: 0;
+      display: block;
+    }
+    :root[data-theme="dark"] .smc-map-wrap iframe {
+      filter: invert(90%) hue-rotate(180deg) contrast(0.95);
+    }
+    .smc-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    :root[data-theme="dark"] .smc-summary {
+      background: #0c1a38 !important;
+      border-color: rgba(96, 165, 250, 0.28) !important;
+      color: #e2e8f0 !important;
+    }
+    .smc-row {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .smc-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+    :root[data-theme="dark"] .smc-label {
+      color: #60a5fa !important;
+    }
+    .smc-val small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .smc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .smc-copy-btn {
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+      border: 1.5px solid #93c5fd !important;
+      font-weight: 800 !important;
+      font-size: 13.5px !important;
+      min-height: 44px !important;
+    }
+    :root[data-theme="dark"] .smc-copy-btn {
+      background: #132a57 !important;
+      color: #dbeafe !important;
+      border-color: #3b82f6 !important;
+    }
+    .smc-naver-btn {
+      background: #03c75a !important;
+      color: #fff !important;
+      border: 1.5px solid #03c75a !important;
+      font-weight: 800 !important;
+      font-size: 13.5px !important;
+      min-height: 44px !important;
+    }
+    /* === END STORE INFO 2-COL === */
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -3743,35 +3879,38 @@
             </div>
           </div>
 
-          <div class="store-cta-box">
-            <h3>계산하신 견적 그대로<br>카톡으로 보내 주세요!</h3>
-            <p><strong>‘견적 문구 복사’</strong> 후 카톡에 붙여 넣으시면 당일 재고·최저 조건과 <strong>인터넷·TV 80만 원 동시 혜택</strong>까지 한 번에 확인해 드려요.</p>
-            <a href="https://pf.kakao.com/_EKYCn/chat" target="_blank" rel="noopener" class="btn btn-kakao">카카오톡 1:1 상담 열기</a>
-            <a href="https://pf.kakao.com/_EKYCn/107722662" target="_blank" rel="noopener" class="btn btn-outline">가입 조건 · 부가서비스 보기</a>
-            <a href="tel:010-5813-1380" class="btn btn-outline">010-5813-1380 전화 걸기</a>
-          </div>
-        </div>
-
-        <div class="visit-prep-card">
-          <div class="visit-prep-head">
-            <h3>✅ 방문 전 준비물 체크리스트</h3>
-            <span>헛걸음 없이 한 번에 개통해요</span>
-          </div>
-          <div class="visit-prep-grid">
-            <div class="visit-prep-item">
-              <div class="visit-prep-ico">🪪</div>
-              <div><strong>신분증</strong><p>실물 주민등록증 · 운전면허증 · 모바일 신분증 중 1개</p></div>
+          <div class="card store-map-card">
+            <div class="smc-head">
+              <div class="smc-title">🗺️ 위치 · 무료 주차 한눈에</div>
+              <span class="smc-badge">주차 무료</span>
             </div>
-            <div class="visit-prep-item">
-              <div class="visit-prep-ico">📱</div>
-              <div><strong>사용 중인 휴대폰</strong><p>기존 번호 · 데이터 · 유심 확인용으로 함께 챙겨 주세요</p></div>
+            <div class="smc-map-wrap">
+              <iframe
+                title="휴대폰아울렛 덕천점 지도"
+                src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%8C%80%EB%A1%9C8%EB%B2%88%EA%B8%B8%2033&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
             </div>
-            <div class="visit-prep-item">
-              <div class="visit-prep-ico">📄</div>
-              <div><strong>키즈폰 · 결합 서류</strong><p>가족관계증명서(상세 · 3개월 이내) + 부모님 신분증</p></div>
+            <div class="smc-summary">
+              <div class="smc-row">
+                <span class="smc-label">주소</span>
+                <span class="smc-val"><strong>부산 북구 금곡대로8번길 33 1층</strong><br><small>아남프라자 정문 바로 앞</small></span>
+              </div>
+              <div class="smc-row">
+                <span class="smc-label">주차</span>
+                <span class="smc-val"><strong>아남프라자 상가 주차장 무료</strong></span>
+              </div>
+              <div class="smc-row">
+                <span class="smc-label">영업</span>
+                <span class="smc-val">평일 10:00~20:00 · 일요일 10:00~19:00</span>
+              </div>
+            </div>
+            <div class="smc-actions">
+              <button type="button" class="btn smc-copy-btn" onclick="copyText('부산 북구 금곡대로8번길 33 1층 (아남프라자 정문 바로 앞)', '주소가 복사되었습니다!')">📋 주소 복사</button>
+              <a class="btn smc-naver-btn" href="https://naver.me/5EUYUFvB" target="_blank" rel="noopener">📍 네이버 지도 길찾기</a>
             </div>
           </div>
-        </div>
         </div>
 
 
