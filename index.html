@@ -1724,30 +1724,30 @@
     }
     /* SKT 파이리 (1st card) dark/light high-contrast badge */
     :root:not([data-theme="dark"]) #panel-kids .kids-card:nth-child(1) .kids-payback {
-      background: #1d4ed8 !important; color: #FFFFFF !important; border: none !important;
+      background: #e11d48 !important; color: #FFFFFF !important; border: none !important;
     }
     :root[data-theme="dark"] #panel-kids .kids-card:nth-child(1) .kids-payback {
-      background: #2563eb !important; color: #FFFFFF !important; border: none !important;
+      background: #f43f5e !important; color: #FFFFFF !important; border: none !important;
     }
 
     /* === FIX: SKT 파이리 (1st card) box background -> crisp SKT RED/ROSE (light & dark) === */
     :root:not([data-theme="dark"]) #panel-kids .kids-card:nth-child(1) .kids-price-box,
     :root:not([data-theme="dark"]) #panel-kids .kids-card:nth-child(1) .kids-price-box.has-payback {
       background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
-      border: 1.5px solid #60a5fa !important;
+      border: 1.5px solid #fb7185 !important;
     }
     :root:not([data-theme="dark"]) #panel-kids .kids-card:nth-child(1) .kids-price-main,
     :root:not([data-theme="dark"]) #panel-kids .kids-card:nth-child(1) .kids-payback-big {
-      color: #1D4ED8 !important;
+      color: #e11d48 !important;
     }
     :root[data-theme="dark"] #panel-kids .kids-card:nth-child(1) .kids-price-box,
     :root[data-theme="dark"] #panel-kids .kids-card:nth-child(1) .kids-price-box.has-payback {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(59, 130, 246, 0.22) 100%) !important;
-      border: 1.5px solid rgba(96, 165, 250, 0.55) !important;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.18) 0%, rgba(244, 63, 94, 0.24) 100%) !important;
+      border: 1.5px solid rgba(251, 113, 133, 0.55) !important;
     }
     :root[data-theme="dark"] #panel-kids .kids-card:nth-child(1) .kids-price-main,
     :root[data-theme="dark"] #panel-kids .kids-card:nth-child(1) .kids-payback-big {
-      color: #93c5fd !important;
+      color: #fda4af !important;
     }
 
     /* === FIX: 키즈폰 '차비 지급' 소글씨 + '혜택 미정' 배지 통신사 컬러 통일 === */
@@ -1766,25 +1766,25 @@
     /* SKT (1st card) -> Red/Rose */
     :root:not([data-theme="dark"]) #panel-usim .kids-card:nth-child(1) .kids-price-box {
       background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
-      border: 1.5px solid #60a5fa !important;
+      border: 1.5px solid #fb7185 !important;
     }
     :root:not([data-theme="dark"]) #panel-usim .kids-card:nth-child(1) .kids-price-main,
     :root:not([data-theme="dark"]) #panel-usim .kids-card:nth-child(1) .kids-payback-big,
-    :root:not([data-theme="dark"]) #panel-usim .kids-card:nth-child(1) .usim-dc { color: #1D4ED8 !important; }
+    :root:not([data-theme="dark"]) #panel-usim .kids-card:nth-child(1) .usim-dc { color: #e11d48 !important; }
     :root:not([data-theme="dark"]) #panel-usim .kids-card:nth-child(1) .kids-payback-big small { color: #1E40AF !important; }
     :root:not([data-theme="dark"]) #panel-usim .kids-card:nth-child(1) .kids-payback {
-      background: #1d4ed8 !important; color: #FFFFFF !important; border: none !important;
+      background: #e11d48 !important; color: #FFFFFF !important; border: none !important;
     }
     :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .kids-price-box {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(59, 130, 246, 0.22) 100%) !important;
-      border: 1.5px solid rgba(96, 165, 250, 0.55) !important;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.18) 0%, rgba(244, 63, 94, 0.24) 100%) !important;
+      border: 1.5px solid rgba(251, 113, 133, 0.55) !important;
     }
     :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .kids-price-main,
     :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .kids-payback-big,
-    :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .usim-dc { color: #93c5fd !important; }
-    :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .kids-payback-big small { color: #bfdbfe !important; }
+    :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .usim-dc { color: #fda4af !important; }
+    :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .kids-payback-big small { color: #fecdd3 !important; }
     :root[data-theme="dark"] #panel-usim .kids-card:nth-child(1) .kids-payback {
-      background: #2563eb !important; color: #FFFFFF !important; border: none !important;
+      background: #f43f5e !important; color: #FFFFFF !important; border: none !important;
     }
 
     /* KT (2nd card) -> Blue */
@@ -2859,6 +2859,34 @@
       background: rgba(225, 29, 72, 0.2) !important;
       color: #fda4af !important;
       border-color: rgba(251, 113, 133, 0.5) !important;
+    }
+  
+    /* Final specificity override for SKT kids + usim cards (light + dark) */
+    :root:not([data-theme="dark"]) #panel-kids .kids-card.skt .kids-price-box,
+    :root:not([data-theme="dark"]) #panel-kids .kids-card.skt .kids-price-box.has-payback,
+    :root:not([data-theme="dark"]) #panel-usim .kids-card.skt .kids-price-box,
+    :root:not([data-theme="dark"]) #panel-usim .kids-card.skt .kids-price-box.has-payback {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%) !important;
+      border: 1.5px solid #FB7185 !important;
+      box-shadow: none !important;
+    }
+    :root:not([data-theme="dark"]) #panel-kids .kids-card.skt .kids-price-main,
+    :root:not([data-theme="dark"]) #panel-kids .kids-card.skt .kids-payback-big,
+    :root:not([data-theme="dark"]) #panel-usim .kids-card.skt .kids-price-main,
+    :root:not([data-theme="dark"]) #panel-usim .kids-card.skt .kids-payback-big {
+      color: #E11D48 !important;
+    }
+    :root:not([data-theme="dark"]) #panel-kids .kids-card.skt .kids-payback,
+    :root:not([data-theme="dark"]) #panel-usim .kids-card.skt .kids-payback {
+      background: #E11D48 !important;
+      color: #FFFFFF !important;
+      border: none !important;
+    }
+    :root:not([data-theme="dark"]) #panel-kids .kids-card.skt .kids-status,
+    :root:not([data-theme="dark"]) #panel-usim .kids-card.skt .kids-status {
+      background: #FFF1F2 !important;
+      color: #BE123C !important;
+      border-color: #FDA4AF !important;
     }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
