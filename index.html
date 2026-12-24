@@ -36,7 +36,7 @@
       --yellow-border: #60a5fa;
       --amber-text: #1e3a8a;
 
-      --skt: #1d4ed8;
+      --skt: #e11d48;
       --kt: #2563eb;
       --lg: #9333ea;
 
@@ -850,7 +850,7 @@
       --yellow-border: rgba(59, 130, 246, 0.42);
       --amber-text: #93c5fd;
 
-      --skt: #60a5fa;
+      --skt: #e11d48;
       --kt: #60a5fa;
       --lg: #c084fc;
 
@@ -2282,7 +2282,7 @@
     .bundle-dd-opt:hover { background: rgba(148, 163, 184, 0.14); }
     .bundle-dd-opt.active { background: rgba(37, 99, 235, 0.10); font-weight: 800; }
     :root[data-theme="dark"] .bundle-dd-opt.active { background: rgba(96, 165, 250, 0.16); }
-    .bundle-dd.car-SKT .bundle-dd-opt.active { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
+    .bundle-dd.car-SKT .bundle-dd-opt.active { background: rgba(225, 29, 72, 0.10); color: #e11d48; }
     .bundle-dd.car-KT .bundle-dd-opt.active { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
     .bundle-dd.car-LGU .bundle-dd-opt.active { background: rgba(124, 58, 237, 0.10); color: #6d28d9; }
     :root[data-theme="dark"] .bundle-dd.car-SKT .bundle-dd-opt.active { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
@@ -2723,63 +2723,36 @@
     .faq-modal-body { display: grid; gap: 10px; }
 
     /* === 통신사 고유 컬러 복원 (SKT 빨강 · KT 파랑 · LG U+ 보라) === */
-    /* 비교·계산 카드 상단 바 & 점 */
-    .cmp-card[data-carrier="SKT"]::before, .carrier-card.skt::before, .cmp-card.skt::before { background: #e11d48 !important; }
-    .cmp-card[data-carrier="SKT"] .dot, .carrier-card.skt .dot, .dot-skt, .skt .dot { background: #e11d48 !important; }
-    .cmp-card[data-carrier="KT"]::before, .carrier-card.kt::before, .cmp-card.kt::before { background: #2563eb !important; }
-    .cmp-card[data-carrier="KT"] .dot, .carrier-card.kt .dot, .dot-kt, .kt .dot { background: #2563eb !important; }
-    .cmp-card[data-carrier="LGU+"]::before, .carrier-card.lg::before, .cmp-card.lg::before, .cmp-card.lgu::before { background: #9333ea !important; }
-    .cmp-card[data-carrier="LGU+"] .dot, .carrier-card.lg .dot, .dot-lg, .dot-lgu, .lg .dot { background: #9333ea !important; }
+    :root { --skt: #e11d48; --kt: #2563eb; --lg: #9333ea; }
+    .kids-card.skt { border-top: 4px solid #e11d48 !important; }
+    .kids-card.skt .kids-badge, .kids-card.skt .c-badge, .kids-card.skt .usim-pill, .kids-card.skt .price-pill, .kids-card.skt .kids-tag, .kids-card.skt .carrier-pill { background: #e11d48 !important; color: #fff !important; }
+    .kids-card.kt { border-top: 4px solid #2563eb !important; }
+    .kids-card.kt .kids-badge, .kids-card.kt .c-badge, .kids-card.kt .usim-pill, .kids-card.kt .price-pill, .kids-card.kt .kids-tag, .kids-card.kt .carrier-pill { background: #2563eb !important; color: #fff !important; }
+    .kids-card.lgu { border-top: 4px solid #9333ea !important; }
+    .kids-card.lgu .kids-badge, .kids-card.lgu .c-badge, .kids-card.lgu .usim-pill, .kids-card.lgu .price-pill, .kids-card.lgu .kids-tag, .kids-card.lgu .carrier-pill { background: #9333ea !important; color: #fff !important; }
 
-    /* 비교·계산 3카드 순서 기반 안전망 (추천 카드의 초록 테두리는 유지!) */
-    #cmpGrid > .cmp-card:nth-child(1) .cmp-carrier-dot,
-    #cmpGrid > .cmp-card:nth-child(1) .carrier-dot,
-    #cmpGrid > .cmp-card:nth-child(1)::before { background: #e11d48 !important; }
-    #cmpGrid > .cmp-card:nth-child(1):not(.winner):not(.recommended) { border-top-color: #e11d48 !important; }
+    /* 비교·계산 + 인터넷·TV 카드의 SKT / KT / LG U+ */
+    .skt .c-dot, .dot.skt, [data-carrier="SKT"] .c-dot { background: #e11d48 !important; }
+    .kt .c-dot, .dot.kt, [data-carrier="KT"] .c-dot { background: #2563eb !important; }
+    .lg .c-dot, .lgu .c-dot, .dot.lg, .dot.lgu, [data-carrier="LGU+"] .c-dot { background: #9333ea !important; }
 
-    #cmpGrid > .cmp-card:nth-child(2) .cmp-carrier-dot,
-    #cmpGrid > .cmp-card:nth-child(2) .carrier-dot,
-    #cmpGrid > .cmp-card:nth-child(2)::before { background: #2563eb !important; }
-    #cmpGrid > .cmp-card:nth-child(2):not(.winner):not(.recommended) { border-top-color: #2563eb !important; }
-
-    #cmpGrid > .cmp-card:nth-child(3) .cmp-carrier-dot,
-    #cmpGrid > .cmp-card:nth-child(3) .carrier-dot,
-    #cmpGrid > .cmp-card:nth-child(3)::before { background: #9333ea !important; }
-
-    /* 유심 이동 카드 (SKT / KT / LG U+) */
-    #panel-usim .usim-grid > *:nth-child(1)::before,
-    #panel-usim .usim-grid > *:nth-child(1) .usim-badge,
-    #panel-usim .usim-grid > *:nth-child(1) .carrier-badge,
-    #panel-usim .usim-card.skt .usim-badge,
-    .usim-card:nth-child(1)::before,
-    .usim-card:nth-child(1) .c-badge,
-    .usim-card:nth-child(1) .usim-tag { background: #e11d48 !important; color: #fff !important; }
-    .usim-card:nth-child(1) { border-top: 4px solid #e11d48 !important; }
-    .usim-card:nth-child(2) { border-top: 4px solid #2563eb !important; }
-    .usim-card:nth-child(2) .c-badge, .usim-card:nth-child(2) .usim-tag { background: #2563eb !important; color: #fff !important; }
-    .usim-card:nth-child(3) { border-top: 4px solid #9333ea !important; }
-    .usim-card:nth-child(3) .c-badge, .usim-card:nth-child(3) .usim-tag { background: #9333ea !important; color: #fff !important; }
-
-    /* 인터넷·TV 카드 (SK 브로드밴드 / KT / LG U+) */
-    .itv-card:nth-child(1) { border-top: 4px solid #e11d48 !important; }
-    .itv-card:nth-child(1) .carrier-dot, .itv-card:nth-child(1) .itv-dot { background: #e11d48 !important; }
-    .itv-card:nth-child(2) { border-top: 4px solid #2563eb !important; }
-    .itv-card:nth-child(2) .carrier-dot, .itv-card:nth-child(2) .itv-dot { background: #2563eb !important; }
-    .itv-card:nth-child(3) { border-top: 4px solid #9333ea !important; }
-    .itv-card:nth-child(3) .carrier-dot, .itv-card:nth-child(3) .itv-dot { background: #9333ea !important; }
-
-    /* 키즈폰 카드 (SK 파이리 / KT 산리오 / LG 무너폰3) */
-    .kids-card:nth-child(1) { border-top: 4px solid #e11d48 !important; }
-    .kids-card:nth-child(1) .kids-badge, .kids-card:nth-child(1) .c-badge { background: #e11d48 !important; color: #fff !important; }
-    .kids-card:nth-child(2) { border-top: 4px solid #2563eb !important; }
-    .kids-card:nth-child(2) .kids-badge, .kids-card:nth-child(2) .c-badge { background: #2563eb !important; color: #fff !important; }
-    .kids-card:nth-child(3) { border-top: 4px solid #9333ea !important; }
-    .kids-card:nth-child(3) .kids-badge, .kids-card:nth-child(3) .c-badge { background: #9333ea !important; color: #fff !important; }
-
-    /* 시세표 상단 SKT / KT / LG U+ 컬럼 헤더 점도 고유색 유지 */
-    table th .dot-sk, th.skt .dot, .th-skt .dot, .c-sk { color: #e11d48 !important; }
-    table th .dot-kt, th.kt .dot, .th-kt .dot, .c-kt { color: #2563eb !important; }
-    table th .dot-lg, th.lg .dot, .th-lg .dot, .c-lg { color: #9333ea !important; }
+    /* 모든 연한 핑크빛 박스를 시원한 아이스 블루(#f0f7ff) / 다크 네이비(#0c1a38)로 최종 통일 */
+    .itv-notice, .notice-box, .table-note, .sheet-note, .kids-note, .plan-note, .down-plan-pill, .sum-box, .cmp-total, .kids-price, .usim-price {
+      background: #f0f7ff !important;
+      border-color: #bfdbfe !important;
+    }
+    html[data-theme="dark"] .itv-notice, html[data-theme="dark"] .notice-box, html[data-theme="dark"] .table-note,
+    html[data-theme="dark"] .sheet-note, html[data-theme="dark"] .kids-note, html[data-theme="dark"] .plan-note,
+    html[data-theme="dark"] .down-plan-pill, html[data-theme="dark"] .sum-box, html[data-theme="dark"] .cmp-total,
+    html[data-theme="dark"] .kids-price, html[data-theme="dark"] .usim-price,
+    body.dark .itv-notice, body.dark .kids-price, body.dark .usim-price {
+      background: #0c1a38 !important;
+      border-color: #1e3a8a !important;
+    }
+    /* 시세표 짝수행(zebra)도 쿨 블루 화이트 */
+    table.price-table tbody tr:nth-child(even) td, table tbody tr:nth-child(even) { background-color: #f8fbff; }
+    html[data-theme="dark"] table.price-table tbody tr:nth-child(even) td,
+    html[data-theme="dark"] table tbody tr:nth-child(even) { background-color: rgba(30, 58, 138, 0.14); }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
