@@ -3389,6 +3389,39 @@
       display: block !important;
     }
     /* === END STORE INFO ZERO-GAP LAYOUT === */
+  
+    /* === COMPACT CENTERED MAP & SYMMETRIC 9-ITEM INFO GRID === */
+    @media (min-width: 900px) {
+      #store-info .store-map-card {
+        padding: 16px 20px !important;
+      }
+      #store-info .smc-map-link {
+        max-width: 680px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        border-radius: 14px !important;
+        border: 1.5px solid #bfdbfe !important;
+      }
+      #store-info .smc-map-link img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 385px !important;
+        object-fit: cover !important;
+        display: block !important;
+      }
+      #store-info .smc-summary,
+      #store-info .smc-actions {
+        max-width: 680px !important;
+        width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+      #store-info .info-list .info-item:last-child {
+        grid-column: 1 / -1 !important;
+        border-bottom: none !important;
+      }
+    }
+    /* === END COMPACT MAP === */
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
