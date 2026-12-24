@@ -3144,9 +3144,32 @@
     }
     .best-item {
       display: flex !important;
-      flex-direction: column !important;
+      flex-direction: row !important;
+      align-items: center !important;
       justify-content: space-between !important;
+      gap: 12px !important;
+      padding: 15px 18px !important;
       height: 100% !important;
+      text-align: left !important;
+    }
+    .best-item .best-left {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      text-align: left !important;
+      min-width: 0 !important;
+    }
+    .best-item .best-right {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-end !important;
+      text-align: right !important;
+      flex-shrink: 0 !important;
+    }
+    .best-item .best-price,
+    .best-item .best-sub {
+      text-align: right !important;
+      white-space: nowrap !important;
     }
 
     /* 10. Crisp .cmp-dates-box right alignment on downgrade date */
