@@ -3416,6 +3416,25 @@
       }
     }
     /* === END STORE INFO 50:50 SIDE-BY-SIDE === */
+  
+    /* === UNIFORM GROUPED DATES BOX (오와열) === */
+    @media (min-width: 900px) {
+      .cmp-dates-box {
+        min-height: 92px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+      }
+      .cmp-dates-box .cdb-row {
+        align-items: flex-start !important;
+        flex-wrap: nowrap !important;
+      }
+      .cmp-dates-box .cdb-row > span:first-child {
+        min-width: 68px !important;
+        flex-shrink: 0 !important;
+      }
+    }
+    /* === END UNIFORM GROUPED DATES BOX === */
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -4458,13 +4477,25 @@
       function _addonDatesLine(carrier) {
         const ads = (CARRIER_ADDONS[carrier] || []).filter(ad => !(cmp.cards[carrier].addons && cmp.cards[carrier].addons[ad.id] === false));
         if (!ads.length) return '선택된 부가서비스 없음';
-        return ads.map(ad => {
+        const groups = {};
+        const order = [];
+        let validCount = 0;
+        ads.forEach(ad => {
           const m = String(ad.periodLabel || '').match(/M\+(\d+)/);
-          if (!m) return null;
+          if (!m) return;
           const dt = new Date(_todayD.getFullYear(), _todayD.getMonth() + Number(m[1]) + 1, 1);
+          const key = `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, '0')}.${String(dt.getDate()).padStart(2, '0')}`;
           const sName = ad.name.replace(' (기종별 상이)', '');
-          return `${sName} <b>${dt.getFullYear()}.${dt.getMonth() + 1}.${dt.getDate()}~</b>`;
-        }).filter(Boolean).join(' · ') || '해당 없음';
+          if (!groups[key]) { groups[key] = []; order.push(key); }
+          groups[key].push(sName);
+          validCount++;
+        });
+        if (!validCount) return '해당 없음';
+        order.sort();
+        if (order.length === 1 && validCount > 1) {
+          return `전체(${validCount}개) <b>${order[0]}~</b>`;
+        }
+        return order.map(k => `${groups[k].join(' · ')} <b>${k}~</b>`).join('<br>');
       }
 
 
