@@ -2807,6 +2807,59 @@
       color: #60a5fa !important;
       background: rgba(96,165,250,0.13);
     }
+  
+    /* Restore SKT red carrier styling on BOTH #panel-kids and #panel-usim price boxes (light + dark) */
+    #panel-kids .kids-card.skt .kids-price-box,
+    #panel-kids .kids-card.skt .kids-price-box.has-payback,
+    #panel-usim .kids-card.skt .kids-price-box,
+    #panel-usim .kids-card.skt .kids-price-box.has-payback {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+      border: 1.5px solid #fb7185 !important;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.12) !important;
+    }
+    #panel-kids .kids-card.skt .kids-price-main,
+    #panel-kids .kids-card.skt .kids-payback-big,
+    #panel-usim .kids-card.skt .kids-price-main,
+    #panel-usim .kids-card.skt .kids-payback-big {
+      color: #be123c !important;
+    }
+    #panel-kids .kids-card.skt .kids-payback,
+    #panel-usim .kids-card.skt .kids-payback {
+      background: #e11d48 !important;
+      color: #ffffff !important;
+      border: none !important;
+    }
+    #panel-usim .kids-card.skt .kids-status,
+    #panel-kids .kids-card.skt .kids-status {
+      background: #fff1f2 !important;
+      color: #be123c !important;
+      border-color: #fda4af !important;
+    }
+    :root[data-theme="dark"] #panel-kids .kids-card.skt .kids-price-box,
+    :root[data-theme="dark"] #panel-kids .kids-card.skt .kids-price-box.has-payback,
+    :root[data-theme="dark"] #panel-usim .kids-card.skt .kids-price-box,
+    :root[data-theme="dark"] #panel-usim .kids-card.skt .kids-price-box.has-payback {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22) 0%, rgba(190, 18, 60, 0.16) 100%) !important;
+      border: 1.5px solid rgba(251, 113, 133, 0.65) !important;
+      box-shadow: none !important;
+    }
+    :root[data-theme="dark"] #panel-kids .kids-card.skt .kids-price-main,
+    :root[data-theme="dark"] #panel-kids .kids-card.skt .kids-payback-big,
+    :root[data-theme="dark"] #panel-usim .kids-card.skt .kids-price-main,
+    :root[data-theme="dark"] #panel-usim .kids-card.skt .kids-payback-big {
+      color: #fda4af !important;
+    }
+    :root[data-theme="dark"] #panel-kids .kids-card.skt .kids-payback,
+    :root[data-theme="dark"] #panel-usim .kids-card.skt .kids-payback {
+      background: #f43f5e !important;
+      color: #ffffff !important;
+    }
+    :root[data-theme="dark"] #panel-usim .kids-card.skt .kids-status,
+    :root[data-theme="dark"] #panel-kids .kids-card.skt .kids-status {
+      background: rgba(225, 29, 72, 0.2) !important;
+      color: #fda4af !important;
+      border-color: rgba(251, 113, 133, 0.5) !important;
+    }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
