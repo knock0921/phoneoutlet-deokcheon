@@ -4212,7 +4212,7 @@
 
             <div class="cmp-field">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-                <label style="margin:0;">부가서비스 (해제 시 기기값 상승)</label>
+                <label style="margin:0;">부가서비스 (유지 후 해지 · 해제 시 기기값↑)</label>
                 <span style="font-size:11px;font-weight:800;color:${r.ab.skipFee > 0 ? 'var(--red)' : 'var(--green)'};">${r.ab.skipFee > 0 ? `+${fmt(r.ab.skipFee)} 추가됨` : '전체 선택'}</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:5px;">
@@ -4225,7 +4225,7 @@
               <div class="cmp-monthly">월 ${fmt(r.monthlyHigh)}</div>
               <div class="cmp-sub">6개월 후 (${fmt(r.lowPlanBase)} 자동 하향) <strong>월 ${fmt(r.monthlyLow)}</strong></div>
               <div class="cmp-total24">
-                <span class="t24-label">24개월 총 실부담<small>(차비·하향·부가·결합 반영)</small></span>
+                <span class="t24-label">24개월 총 실부담<small>(차비·하향·부가 유지 후 해지 기준)</small></span>
                 <span class="t24-val">약 ${fmt(Math.round((ranked.find(x => x.carrier === c)?.score || 0) / 10000) * 10000)}</span>
               </div>
 
