@@ -3314,6 +3314,40 @@
       min-height: 44px !important;
     }
     /* === END STORE INFO 2-COL === */
+  
+    .smc-map-link {
+      position: relative !important;
+      display: block !important;
+      overflow: hidden !important;
+      min-height: 220px !important;
+      cursor: pointer !important;
+    }
+    .smc-map-link img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      transition: transform 0.2s ease !important;
+    }
+    .smc-map-link:hover img {
+      transform: scale(1.02) !important;
+    }
+    :root[data-theme="dark"] .smc-map-link img {
+      filter: brightness(0.92) contrast(1.03) !important;
+    }
+    .smc-map-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -3878,14 +3912,10 @@
               <div class="smc-title">🗺️ 위치 · 무료 주차 한눈에</div>
               <span class="smc-badge">주차 무료</span>
             </div>
-            <div class="smc-map-wrap">
-              <iframe
-                title="휴대폰아울렛 덕천점 지도"
-                src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%8C%80%EB%A1%9C8%EB%B2%88%EA%B8%B8%2033&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen></iframe>
-            </div>
+            <a class="smc-map-wrap smc-map-link" href="https://naver.me/5EUYUFvB" target="_blank" rel="noopener" aria-label="네이버 지도로 휴대폰아울렛 덕천점 길찾기 열기">
+              <img src="img/deokcheon-map.jpg?v=1" alt="덕천역·아남프라자 정문 앞 휴대폰아울렛 덕천점 위치 및 무료 주차장 약도" loading="lazy" />
+              <span class="smc-map-chip">🔍 탭하면 네이버 지도 열기</span>
+            </a>
             <div class="smc-summary" style="padding:10px 14px;gap:4px;">
               <div class="smc-row" style="grid-template-columns:1fr;">
                 <span class="smc-val" style="font-weight:700;">🅿️ 아남프라자 정문 바로 앞 · 상가 주차장 무료</span>
