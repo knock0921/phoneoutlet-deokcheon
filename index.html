@@ -2753,6 +2753,21 @@
     table.price-table tbody tr:nth-child(even) td, table tbody tr:nth-child(even) { background-color: #f8fbff; }
     html[data-theme="dark"] table.price-table tbody tr:nth-child(even) td,
     html[data-theme="dark"] table tbody tr:nth-child(even) { background-color: rgba(30, 58, 138, 0.14); }
+  
+    /* 지점 이동 메뉴 현재 항목 라이트·다크 대비 수정 */
+    .store-dd-menu .dd-item.is-cur, .store-dd-menu .dd-item.is-cur-deokcheon { background: #eff6ff !important; }
+    .store-dd-menu .dd-item.is-cur .dd-name { color: #0f172a !important; }
+    .store-dd-menu .dd-item.is-cur .dd-sub { color: #1e3a8a !important; }
+    .store-dd-menu .dd-item.is-cur .dd-badge { background: #2563eb !important; color: #ffffff !important; }
+    html[data-theme="dark"] .store-dd-menu .dd-item.is-cur,
+    html[data-theme="dark"] .store-dd-menu .dd-item.is-cur-deokcheon,
+    body.dark .store-dd-menu .dd-item.is-cur { background: #132a57 !important; border: 1px solid #2563eb !important; }
+    html[data-theme="dark"] .store-dd-menu .dd-item.is-cur .dd-name,
+    body.dark .store-dd-menu .dd-item.is-cur .dd-name { color: #f8fafc !important; }
+    html[data-theme="dark"] .store-dd-menu .dd-item.is-cur .dd-sub,
+    body.dark .store-dd-menu .dd-item.is-cur .dd-sub { color: #bfdbfe !important; }
+    html[data-theme="dark"] .store-dd-menu .dd-item.is-cur .dd-badge,
+    body.dark .store-dd-menu .dd-item.is-cur .dd-badge { background: #2563eb !important; color: #ffffff !important; }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
@@ -2779,7 +2794,7 @@
     <div class="topbar-inner">
       <div class="logo" style="cursor:default;">
         <span class="logo-badge">휴대폰성지</span>
-        <div class="store-dd"><button type="button" class="store-dd-btn" aria-haspopup="true"><span>휴대폰아울렛 덕천점</span><span class="dd-chev">▾</span></button><div class="store-dd-menu"><a class="dd-item" href="https://knock0921.github.io/ziphone/"><span class="dd-text"><span class="dd-name">통합 포털</span><span class="dd-sub">전체 3개 지점 한눈에</span></span></a><div class="dd-div"></div><a class="dd-item" href="https://knock0921.github.io/ziphone-sajik/"><span class="dd-text"><span class="dd-name">직폰 사직점</span><span class="dd-sub">종합운동장역 5번 출구</span></span></a><a class="dd-item is-cur is-cur-guseo" href="https://knock0921.github.io/phoneoutlet-deokcheon/"><span class="dd-text"><span class="dd-name">휴대폰아울렛 덕천점</span><span class="dd-sub">아남프라자 정문 앞</span></span><span class="dd-badge">현재</span></a><a class="dd-item" href="https://knock0921.github.io/wassaphone-namgu/"><span class="dd-text"><span class="dd-name">와싸폰 남구점</span><span class="dd-sub">LG메트로시티 입구</span></span></a></div></div>
+        <div class="store-dd"><button type="button" class="store-dd-btn" aria-haspopup="true"><span>휴대폰아울렛 덕천점</span><span class="dd-chev">▾</span></button><div class="store-dd-menu"><a class="dd-item" href="https://knock0921.github.io/ziphone/"><span class="dd-text"><span class="dd-name">통합 포털</span><span class="dd-sub">전체 4개 지점 한눈에</span></span></a><div class="dd-div"></div><a class="dd-item" href="https://knock0921.github.io/ziphone-sajik/"><span class="dd-text"><span class="dd-name">직폰 사직점</span><span class="dd-sub">종합운동장역 5번 출구</span></span></a><a class="dd-item" href="https://knock0921.github.io/ziphone-guseo/"><span class="dd-text"><span class="dd-name">직폰 구서점</span><span class="dd-sub">구서역 1번 출구</span></span></a><a class="dd-item" href="https://knock0921.github.io/wassaphone-namgu/"><span class="dd-text"><span class="dd-name">와싸폰 남구점</span><span class="dd-sub">LG메트로시티 입구</span></span></a><a class="dd-item is-cur is-cur-deokcheon" href="https://knock0921.github.io/phoneoutlet-deokcheon/"><span class="dd-text"><span class="dd-name">휴대폰아울렛 덕천점</span><span class="dd-sub">아남프라자 정문 앞</span></span><span class="dd-badge">현재</span></a></div></div>
       </div>
       <button type="button" id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="테마 전환">🌙 다크</button>
     </div>
