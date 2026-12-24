@@ -3348,6 +3348,47 @@
       backdrop-filter: blur(4px);
       pointer-events: none;
     }
+  
+    /* === STORE INFO ZERO-GAP PANORAMIC MAP + 2-COL INFO GRID === */
+    @media (min-width: 900px) {
+      #store-info .store-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+      }
+      #store-info .store-map-card {
+        order: 1 !important;
+      }
+      #store-info .store-grid > .card:not(.store-map-card) {
+        order: 2 !important;
+        padding: 20px 22px !important;
+      }
+      #store-info .info-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        column-gap: 32px !important;
+        row-gap: 0 !important;
+      }
+      #store-info .info-list .info-item {
+        border-bottom: 1px solid var(--line) !important;
+        padding: 12px 0 !important;
+      }
+      #store-info .prep-box {
+        margin-top: 14px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+    #store-info .smc-map-link {
+      min-height: 0 !important;
+      background: #ffffff !important;
+    }
+    #store-info .smc-map-link img {
+      width: 100% !important;
+      height: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+    /* === END STORE INFO ZERO-GAP LAYOUT === */
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -3913,7 +3954,7 @@
               <span class="smc-badge">주차 무료</span>
             </div>
             <a class="smc-map-wrap smc-map-link" href="https://naver.me/5EUYUFvB" target="_blank" rel="noopener" aria-label="네이버 지도로 휴대폰아울렛 덕천점 길찾기 열기">
-              <img src="img/deokcheon-map.jpg?v=2" alt="덕천역·아남프라자 정문 앞 휴대폰아울렛 덕천점 위치 및 무료 주차장 약도" loading="lazy" />
+              <img src="img/deokcheon-map.jpg?v=3" alt="덕천역·아남프라자 정문 앞 휴대폰아울렛 덕천점 위치 및 무료 주차장 약도" loading="lazy" />
               <span class="smc-map-chip">🔍 탭하면 네이버 지도 열기</span>
             </a>
             <div class="smc-summary" style="padding:10px 14px;gap:4px;">
