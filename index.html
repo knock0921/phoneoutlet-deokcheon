@@ -2944,6 +2944,62 @@
       color: #ffffff !important;
       border: 1px solid #a855f7 !important;
     }
+  
+    /* Brand-themed 선약 pill (light + dark) */
+    .badge-sunyak {
+      background: #dbeafe !important;
+      color: #1e40af !important;
+      border: 1px solid #60a5fa !important;
+    }
+    :root[data-theme="dark"] .badge-sunyak {
+      background: rgba(37,99,235,0.24) !important;
+      color: #93c5fd !important;
+      border: 1px solid rgba(96,165,250,0.45) !important;
+    }
+  
+    /* Compact dynamic activation date summary inside .cmp-result */
+    .cmp-dates-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #1e3a8a;
+    }
+    .cmp-dates-box .cdb-head {
+      font-weight: 800;
+      font-size: 11.5px;
+      margin-bottom: 4px;
+      color: #1d4ed8;
+    }
+    .cmp-dates-box .cdb-row {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .cmp-dates-box .cdb-row > span:first-child {
+      font-weight: 800;
+      color: #1e3a8a;
+      min-width: 56px;
+      flex-shrink: 0;
+    }
+    .cmp-dates-box b { color: #1d4ed8; font-weight: 800; }
+    .cmp-dates-box small { color: #64748b; font-size: 10.5px; }
+    :root[data-theme="dark"] .cmp-dates-box {
+      background: rgba(37, 99, 235, 0.14);
+      border-color: rgba(96, 165, 250, 0.38);
+      color: #dbeafe;
+    }
+    :root[data-theme="dark"] .cmp-dates-box .cdb-head { color: #93c5fd; }
+    :root[data-theme="dark"] .cmp-dates-box .cdb-row { color: #cbd5e1; }
+    :root[data-theme="dark"] .cmp-dates-box .cdb-row > span:first-child { color: #e2e8f0; }
+    :root[data-theme="dark"] .cmp-dates-box b { color: #60a5fa; }
+    :root[data-theme="dark"] .cmp-dates-box small { color: #94a3b8; }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -3996,6 +4052,24 @@
 
       const rankMap = {};
       ranked.forEach((item, idx) => { rankMap[item.carrier] = idx + 1; });
+      // Compute exact dynamic dates based on today (Asia/Seoul)
+      const _seoulNow = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' }).split('-');
+      const _todayD = new Date(Number(_seoulNow[0]), Number(_seoulNow[1]) - 1, Number(_seoulNow[2]));
+      const _todayLbl = `${_todayD.getMonth() + 1}/${_todayD.getDate()}`;
+      const _downD = new Date(_todayD.getFullYear(), _todayD.getMonth(), _todayD.getDate() + 186);
+      const _downLbl = `${_downD.getFullYear()}.${String(_downD.getMonth() + 1).padStart(2, '0')}.${String(_downD.getDate()).padStart(2, '0')}`;
+      function _addonDatesLine(carrier) {
+        const ads = (CARRIER_ADDONS[carrier] || []).filter(ad => !(cmp.cards[carrier].addons && cmp.cards[carrier].addons[ad.id] === false));
+        if (!ads.length) return '선택된 부가서비스 없음';
+        return ads.map(ad => {
+          const m = String(ad.periodLabel || '').match(/M\+(\d+)/);
+          if (!m) return null;
+          const dt = new Date(_todayD.getFullYear(), _todayD.getMonth() + Number(m[1]) + 1, 1);
+          const sName = ad.name.replace(' (기종별 상이)', '');
+          return `${sName} <b>${dt.getFullYear()}.${dt.getMonth() + 1}.${dt.getDate()}~</b>`;
+        }).filter(Boolean).join(' · ') || '해당 없음';
+      }
+
 
       // Build recommendation summary banner comparing against current carrier (ONLY the single best pick)
       const bannerEl = $('cmpRankBanner');
@@ -4179,6 +4253,11 @@
                 <div class="cmp-mini-row"><span>초기 월 통신요금</span><span>${fmt(r.highPlanAfterDc)}</span></div>
                 <div class="cmp-mini-row"><span>월 부가서비스</span><span>${r.ab.monthly > 0 ? `+${fmt(r.ab.monthly)}` : '0원'}</span></div>
                 <div class="cmp-mini-row"><span>월 결합 할인 (초기/하향)</span><span>${r.highBundleDc > 0 ? `-${fmt(r.highBundleDc)} / -${fmt(r.lowBundleDc)}` : '0원'}</span></div>
+              </div>
+              <div class="cmp-dates-box">
+                <div class="cdb-head">📅 오늘(${_todayLbl}) 개통 시 일정 안내</div>
+                <div class="cdb-row"><span>요금제 하향</span><b>${_downLbl}~</b> <small>(+186일)</small></div>
+                <div class="cdb-row"><span>부가 해지</span><span>${_addonDatesLine(c)}</span></div>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:7px;margin-top:10px;">
                 <button type="button" class="btn btn-outline" style="padding:10px 8px;font-size:12.5px;white-space:nowrap;" onclick="copyCmpCard('${c}')">견적 복사</button>
