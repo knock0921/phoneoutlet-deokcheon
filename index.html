@@ -2785,6 +2785,28 @@
     :root[data-theme="dark"] .mobile-faq-btn { background: rgba(37,99,235,0.24); color: #93c5fd; border-color: rgba(96,165,250,0.55); }
     .mobile-faq-btn:active { transform: scale(0.96); }
     @media (max-width: 899px) { .mobile-faq-btn { display: inline-flex; } }
+  
+    /* Brand-themed FAQ keyword & active-question highlights (light + dark, inline + modal) */
+    details.faq-item p strong,
+    #faqModal details.faq-item p strong {
+      color: #1d4ed8 !important;
+      font-weight: 800;
+    }
+    details.faq-item[open] summary,
+    #faqModal details.faq-item[open] summary {
+      color: #1d4ed8 !important;
+      background: #eff6ff;
+    }
+    :root[data-theme="dark"] details.faq-item p strong,
+    :root[data-theme="dark"] #faqModal details.faq-item p strong {
+      color: #60a5fa !important;
+      font-weight: 800;
+    }
+    :root[data-theme="dark"] details.faq-item[open] summary,
+    :root[data-theme="dark"] #faqModal details.faq-item[open] summary {
+      color: #60a5fa !important;
+      background: rgba(96,165,250,0.13);
+    }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
