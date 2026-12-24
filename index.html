@@ -2917,6 +2917,13 @@
       background: linear-gradient(180deg, rgba(37,99,235,0.24) 0%, #1b1d22 140px) !important;
       box-shadow: 0 0 0 3px rgba(96,165,250,0.34), 0 14px 32px rgba(0, 0, 0, 0.45) !important;
     }
+  
+    /* Final full-audit polish: unmistakable dark-mode winner badge */
+    :root[data-theme="dark"] .cmp-card.is-rank-1 .rank-badge.r1 {
+      background: #3b82f6 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.55) !important;
+    }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -3060,8 +3067,8 @@
         <div class="card" style="padding:16px;">
           <div class="sheet-tools">
             <div class="legend">
-              <span><b style="color:var(--green);">블루 -숫자</b> 현금 지원(차비)</span>
-              <span><b style="color:var(--blue);">파랑 0</b> 기기값 0원(공짜폰)</span>
+              <span><b style="color:var(--green);">블루 박스 -숫자</b> 현금 지원(차비)</span>
+              <span><b style="color:var(--blue);">0원 표기</b> 기기값 0원(공짜폰)</span>
               <span><b>검정 숫자</b> 고객 부담 기기값</span>
             </div>
             <div class="search-box">
@@ -3462,7 +3469,7 @@
             <div class="info-list">
               <div class="info-item"><strong>매장명</strong><span>휴대폰아울렛 덕천점 (휴대폰성지)</span></div>
               <div class="info-item"><strong>주소</strong><span>부산 북구 금곡대로8번길 33 1층 (아남프라자 정문 바로 앞)</span></div>
-              <div class="info-item"><strong>지하철</strong><span>아남프라자 정문 바로 앞 · 1층</span></div>
+              <div class="info-item"><strong>위치</strong><span>아남프라자 정문 바로 앞 · 1층</span></div>
               <div class="info-item"><strong>주차 안내</strong><span>아남프라자 상가 주차장 주차 무료<br><span style="color:var(--muted);font-size:12.5px;">(부산 북구 금곡대로8번길 33 1층)</span></span></div>
               <div class="info-item"><strong>영업시간</strong><span>평일 10:00~20:00 / 일요일 10:00~19:00</span></div>
               <div class="info-item"><strong>전화 / 문자</strong><span><a href="tel:010-5813-1380" style="color:var(--blue);font-weight:800;">010-5813-1380</a></span></div>
