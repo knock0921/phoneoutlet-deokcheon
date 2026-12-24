@@ -3024,6 +3024,137 @@
       margin: 0 !important;
       line-height: 1 !important;
     }
+  
+    /* === MILITARY-GRADE PRECISION ALIGNMENT (오와열) === */
+    /* 1. Pixel-aligned numbers everywhere */
+    table, .cmp-monthly, .cmp-mini-row, .kids-payback-big, .kids-spec-row, .best-price, .itv-monthly {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. Equal-width crisp 6-tab bar on desktop */
+    @media (min-width: 900px) {
+      .tabs-inner, .tab-bar, .nav-tabs {
+        display: grid !important;
+        grid-template-columns: repeat(6, 1fr) !important;
+        gap: 6px !important;
+        align-items: stretch !important;
+      }
+      .tab-btn {
+        justify-content: center !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    /* 3. Price table vertical + column alignment */
+    .price-table th, .price-table td {
+      vertical-align: middle !important;
+    }
+    .price-table td:not(:first-child),
+    .price-table th:not(:first-child) {
+      text-align: center !important;
+    }
+
+    /* 4. Comparison / USIM / Internet-TV / Kids 3-column equal-height + bottom laser lock */
+    @media (min-width: 900px) {
+      #cmpGrid, #itvGrid, .kids-grid {
+        align-items: stretch !important;
+      }
+      #cmpGrid > .cmp-card,
+      #itvGrid > .cmp-card,
+      #panel-usim .kids-card,
+      #panel-kids .kids-card {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+      }
+      /* Pin result block & CTA buttons to exact same horizontal bottom baseline */
+      #cmpGrid .cmp-card > .cmp-result,
+      #itvGrid .cmp-card > .itv-result,
+      #itvGrid .cmp-card > .cmp-result {
+        margin-top: auto !important;
+      }
+      #panel-usim .kids-card > .btn,
+      #panel-usim .kids-card > a,
+      #panel-kids .kids-card > .btn,
+      #panel-kids .kids-card > a {
+        margin-top: auto !important;
+      }
+      /* Keep card header bars & spec rows aligned */
+      .cmp-card .cmp-head, #itvGrid .cmp-card .cmp-head {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+      }
+      #panel-kids .kids-name { min-height: 28px; display: flex; align-items: center; }
+      #panel-usim .kids-name { min-height: 28px; display: flex; align-items: center; }
+    }
+
+    /* 5. Equal-width spec label/value straight columns inside store info */
+    .info-list .info-item {
+      display: grid !important;
+      grid-template-columns: 92px 1fr !important;
+      align-items: baseline !important;
+      column-gap: 12px !important;
+    }
+    .info-list .info-item strong {
+      white-space: nowrap !important;
+      text-align: left !important;
+    }
+
+    /* 6. Crisp mini-row label/value right-alignment inside comparison cards */
+    .cmp-mini-row {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: baseline !important;
+      gap: 8px !important;
+    }
+    .cmp-mini-row > span:last-child {
+      text-align: right !important;
+      white-space: nowrap !important;
+    }
+
+    /* 7. Uniform kids/usim spec row straight alignment */
+    .kids-spec-row {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: baseline !important;
+      gap: 10px !important;
+    }
+    .kids-spec-row > span:first-child {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    .kids-spec-row > span:last-child {
+      text-align: right !important;
+    }
+
+    /* 8. Equal-width copy + kakao button row across all cards */
+    .cmp-result .btn, .cmp-card .btn-kakao, .kids-card .btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1.2 !important;
+      min-height: 42px !important;
+    }
+
+    /* 9. Clean consistent card headline & top bar alignment */
+    .top3-grid, .best-grid {
+      align-items: stretch !important;
+    }
+    .best-item {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: 100% !important;
+    }
+
+    /* 10. Crisp .cmp-dates-box right alignment on downgrade date */
+    .cmp-dates-box .cdb-row > span:first-child {
+      display: inline-block;
+      min-width: 68px !important;
+    }
+    /* === END MILITARY-GRADE PRECISION ALIGNMENT === */
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
