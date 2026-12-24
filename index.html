@@ -3349,79 +3349,73 @@
       pointer-events: none;
     }
   
-    /* === STORE INFO ZERO-GAP PANORAMIC MAP + 2-COL INFO GRID === */
+    
+  
+    
+  
+    /* === STORE INFO 50:50 SIDE-BY-SIDE EQUAL-HEIGHT (오와열) === */
     @media (min-width: 900px) {
       #store-info .store-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16px !important;
+        align-items: stretch !important;
+      }
+      #store-info .store-grid > .card {
+        order: unset !important;
         display: flex !important;
         flex-direction: column !important;
-        gap: 14px !important;
-      }
-      #store-info .store-map-card {
-        order: 1 !important;
-      }
-      #store-info .store-grid > .card:not(.store-map-card) {
-        order: 2 !important;
-        padding: 20px 22px !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 18px 20px !important;
       }
       #store-info .info-list {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        column-gap: 32px !important;
-        row-gap: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
       }
       #store-info .info-list .info-item {
-        border-bottom: 1px solid var(--line) !important;
-        padding: 12px 0 !important;
+        padding: 9px 0 !important;
+      }
+      #store-info .info-list .info-item:last-child {
+        border-bottom: none !important;
       }
       #store-info .prep-box {
-        margin-top: 14px !important;
+        margin-top: auto !important;
         margin-bottom: 0 !important;
+        padding: 11px 13px !important;
       }
-    }
-    #store-info .smc-map-link {
-      min-height: 0 !important;
-      background: #ffffff !important;
-    }
-    #store-info .smc-map-link img {
-      width: 100% !important;
-      height: auto !important;
-      object-fit: contain !important;
-      display: block !important;
-    }
-    /* === END STORE INFO ZERO-GAP LAYOUT === */
-  
-    /* === COMPACT CENTERED MAP & SYMMETRIC 9-ITEM INFO GRID === */
-    @media (min-width: 900px) {
       #store-info .store-map-card {
-        padding: 16px 20px !important;
+        gap: 10px !important;
       }
       #store-info .smc-map-link {
-        max-width: 680px !important;
+        max-width: none !important;
         width: 100% !important;
-        margin: 0 auto !important;
-        border-radius: 14px !important;
+        flex: 1 1 auto !important;
+        min-height: 220px !important;
+        margin: 0 !important;
+        border-radius: 12px !important;
         border: 1.5px solid #bfdbfe !important;
       }
       #store-info .smc-map-link img {
         width: 100% !important;
-        height: auto !important;
-        max-height: 385px !important;
+        height: 100% !important;
         object-fit: cover !important;
+        object-position: center !important;
         display: block !important;
       }
       #store-info .smc-summary,
       #store-info .smc-actions {
-        max-width: 680px !important;
+        max-width: none !important;
         width: 100% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
       }
-      #store-info .info-list .info-item:last-child {
-        grid-column: 1 / -1 !important;
-        border-bottom: none !important;
+      #store-info .smc-actions {
+        margin-top: auto !important;
       }
     }
-    /* === END COMPACT MAP === */
+    /* === END STORE INFO 50:50 SIDE-BY-SIDE === */
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
