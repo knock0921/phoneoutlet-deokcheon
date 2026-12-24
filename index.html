@@ -2944,61 +2944,6 @@
       color: #ffffff !important;
       border: 1px solid #a855f7 !important;
     }
-  
-    /* 24-month total net cost highlight inside .cmp-result */
-    .cmp-total24 {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 10px 0 6px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
-    }
-    .cmp-total24 .t24-label {
-      display: flex;
-      flex-direction: column;
-      font-size: 12px;
-      font-weight: 800;
-      color: #1e3a8a;
-      line-height: 1.25;
-    }
-    .cmp-total24 .t24-label small {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #3b82f6;
-      margin-top: 2px;
-    }
-    .cmp-total24 .t24-val {
-      font-size: 16px;
-      font-weight: 900;
-      color: #1d4ed8;
-      white-space: nowrap;
-      letter-spacing: -0.02em;
-    }
-    .cmp-card.is-rank-1 .cmp-total24 {
-      background: #1d4ed8;
-      border-color: #1d4ed8;
-    }
-    .cmp-card.is-rank-1 .cmp-total24 .t24-label,
-    .cmp-card.is-rank-1 .cmp-total24 .t24-val { color: #ffffff !important; }
-    .cmp-card.is-rank-1 .cmp-total24 .t24-label small { color: #dbeafe !important; }
-    :root[data-theme="dark"] .cmp-total24 {
-      background: rgba(37, 99, 235, 0.16);
-      border-color: rgba(96, 165, 250, 0.45);
-    }
-    :root[data-theme="dark"] .cmp-total24 .t24-label { color: #dbeafe; }
-    :root[data-theme="dark"] .cmp-total24 .t24-label small { color: #93c5fd; }
-    :root[data-theme="dark"] .cmp-total24 .t24-val { color: #60a5fa; }
-    :root[data-theme="dark"] .cmp-card.is-rank-1 .cmp-total24 {
-      background: #2563eb;
-      border-color: #60a5fa;
-    }
-    :root[data-theme="dark"] .cmp-card.is-rank-1 .cmp-total24 .t24-label,
-    :root[data-theme="dark"] .cmp-card.is-rank-1 .cmp-total24 .t24-val { color: #ffffff !important; }
-    :root[data-theme="dark"] .cmp-card.is-rank-1 .cmp-total24 .t24-label small { color: #dbeafe !important; }
   </style>
   <link rel="manifest" href="manifest.json?v=3" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224" />
@@ -4224,10 +4169,6 @@
               <div style="font-size:11.5px;font-weight:800;color:var(--muted);">초기 예상 월 납부금</div>
               <div class="cmp-monthly">월 ${fmt(r.monthlyHigh)}</div>
               <div class="cmp-sub">6개월 후 (${fmt(r.lowPlanBase)} 자동 하향) <strong>월 ${fmt(r.monthlyLow)}</strong></div>
-              <div class="cmp-total24">
-                <span class="t24-label">24개월 총 실부담<small>(차비·하향·부가 유지 후 해지 기준)</small></span>
-                <span class="t24-val">약 ${fmt(Math.round((ranked.find(x => x.carrier === c)?.score || 0) / 10000) * 10000)}</span>
-              </div>
 
               <div class="cmp-mini-rows">
                 <div class="cmp-mini-row"><span>시세표 기준 기기값</span><span class="${r.basePriceWon < 0 ? 'payback-txt' : ''}">${r.basePriceWon < 0 ? `+${fmt(Math.abs(r.basePriceWon))} 지원` : fmt(r.basePriceWon)}</span></div>
