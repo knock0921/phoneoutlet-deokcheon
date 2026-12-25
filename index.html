@@ -4256,17 +4256,17 @@
 
   <script>
     const PRICE_SHEET = [
-      { id: 's26',      cat: 's26',    name: '갤럭시 S26',             short: 'S26',       img: 'img/p-s26.jpg',    defaultMode: 'gongsi', prices: { SKT: { mnp: -10, chg: 0   }, KT: { mnp: -35, chg: -5  }, 'LGU+': { mnp: -40, chg: -15 } } },
+      { id: 's26',      cat: 's26',    name: '갤럭시 S26',             short: 'S26',       img: 'img/p-s26.jpg',    defaultMode: 'gongsi', prices: { SKT: { mnp: -15, chg: 0   }, KT: { mnp: -40, chg: -5  }, 'LGU+': { mnp: -45, chg: -15 } } },
       { id: 's26p',     cat: 's26',    name: '갤럭시 S26+',            short: 'S26+',      img: 'img/p-s26p.jpg',   defaultMode: 'gongsi', prices: { SKT: { mnp: 5,   chg: 19  }, KT: { mnp: -5,  chg: 25  }, 'LGU+': { mnp: -20, chg: 15  } } },
       { id: 's26u',     cat: 's26',    name: '갤럭시 S26 울트라',      short: 'S26 울트라', img: 'img/p-s26u.jpg',   defaultMode: 'gongsi', prices: { SKT: { mnp: 45,  chg: 55  }, KT: { mnp: 25,  chg: 59  }, 'LGU+': { mnp: 15,  chg: 55  } } },
-      { id: 'flip8',    cat: 'fold',   name: '갤럭시 Z 플립8',         short: '플립8',     img: 'img/p-flip8.jpg',  defaultMode: 'gongsi', prices: { SKT: { mnp: 29,  chg: 49  }, KT: { mnp: 45,  chg: 55  }, 'LGU+': { mnp: 15,  chg: 25  } } },
+      { id: 'flip8',    cat: 'fold',   name: '갤럭시 Z 플립8',         short: '플립8',     img: 'img/p-flip8.jpg',  defaultMode: 'gongsi', prices: { SKT: { mnp: 19,  chg: 39  }, KT: { mnp: 25,  chg: 39  }, 'LGU+': { mnp: 15,  chg: 25  } } },
       { id: 'fold8',    cat: 'fold',   name: '갤럭시 Z 폴드8',         short: '폴드8',     img: 'img/p-fold8.jpg',  defaultMode: 'gongsi', prices: { SKT: { mnp: 95,  chg: 85  }, KT: { mnp: 69,  chg: 95  }, 'LGU+': { mnp: 75,  chg: 79  } } },
-      { id: 'fold8u',   cat: 'fold',   name: '갤럭시 Z 폴드8 울트라',  short: '폴드8U',    img: 'img/p-fold8u.jpg', defaultMode: 'gongsi', prices: { SKT: { mnp: 119, chg: 139 }, KT: { mnp: 125, chg: 139 }, 'LGU+': { mnp: 95,  chg: 105 } } },
+      { id: 'fold8u',   cat: 'fold',   name: '갤럭시 Z 폴드8 울트라',  short: '폴드8U',    img: 'img/p-fold8u.jpg', defaultMode: 'gongsi', prices: { SKT: { mnp: 109, chg: 129 }, KT: { mnp: 115, chg: 129 }, 'LGU+': { mnp: 95,  chg: 105 } } },
       { id: 'ip18p',    cat: 'iphone', name: '아이폰 18 Pro',          short: '18 Pro',    img: 'img/p-ip18p.jpg',  defaultMode: 'gongsi', prices: { SKT: { mnp: 89,  chg: 109 }, KT: { mnp: 59,  chg: 89  }, 'LGU+': { mnp: 65,  chg: 89  } } },
       { id: 'ip18pm',   cat: 'iphone', name: '아이폰 18 Pro Max',      short: '18 PM',     img: 'img/p-ip18pm.jpg', defaultMode: 'sunyak', badge: '선약', prices: { SKT: { mnp: 175, chg: 185 }, KT: { mnp: 105, chg: 135 }, 'LGU+': { mnp: 105, chg: 135 } } },
       { id: 'ipduo',    cat: 'iphone', name: '아이폰 Duo',             short: 'Duo',       img: 'img/p-duo.jpg',    defaultMode: 'gongsi', prices: { SKT: { mnp: 245, chg: 249 }, KT: { mnp: 239, chg: 249 }, 'LGU+': { mnp: 249, chg: 249 } } },
       { id: 'ip17',     cat: 'iphone', name: '아이폰 17',              short: '17',        img: 'img/p-ip17.jpg',   defaultMode: 'gongsi', prices: { SKT: { mnp: 55,  chg: 49  }, KT: { mnp: 25,  chg: 45  }, 'LGU+': { mnp: 19,  chg: 59  } } },
-      { id: 'ip17a',    cat: 'iphone', name: '아이폰 17 Air',          short: '17 Air',    img: 'img/p-ip17a.jpg',  defaultMode: 'gongsi', prices: { SKT: { mnp: 15,  chg: 25  }, KT: { mnp: 0,   chg: 19  }, 'LGU+': { mnp: 35,  chg: 69  } } },
+      { id: 'ip17a',    cat: 'iphone', name: '아이폰 17 Air',          short: '17 Air',    img: 'img/p-ip17a.jpg',  defaultMode: 'gongsi', prices: { SKT: { mnp: -15, chg: -5  }, KT: { mnp: 0,   chg: 19  }, 'LGU+': { mnp: 35,  chg: 69  } } },
       { id: 'ip17p',    cat: 'iphone', name: '아이폰 17 Pro',          short: '17 Pro',    img: 'img/p-ip17p.jpg',  defaultMode: 'gongsi', prices: { SKT: { mnp: 89,  chg: 89  }, KT: { mnp: 65,  chg: 75  }, 'LGU+': { mnp: 55,  chg: 95  } } },
       { id: 's25',      cat: 's25',    name: '갤럭시 S25',             short: 'S25',       img: 'img/p-s25.jpg',    defaultMode: 'gongsi', prices: { SKT: { mnp: -5,  chg: 0   }, KT: { mnp: -50, chg: -20 }, 'LGU+': { mnp: -30, chg: -25 } } },
       { id: 's25p',     cat: 's25',    name: '갤럭시 S25+',            short: 'S25+',      img: 'img/p-s25p.jpg',   defaultMode: 'gongsi', prices: { SKT: { mnp: 19,  chg: 25  }, KT: { mnp: -30, chg: -5  }, 'LGU+': { mnp: -15, chg: -10 } } },
